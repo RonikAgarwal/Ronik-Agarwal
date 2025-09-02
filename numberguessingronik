@@ -1,0 +1,108 @@
+import random
+
+# -------------------------
+# Show game rules
+# -------------------------
+def instructions():
+    """
+    Print the rules of the guessing game.
+    """
+    print("\nWelcome to Guess the Number!")
+    print("--------------------------------")
+    print("How to Play:")
+    print("1. I will secretly select a number from 1 to 100.")
+    print("2. Your job is to figure it out by guessing.")
+    print("3. After every guess, I'll tell you if it's too high or too low.")
+    print("4. Keep going until you crack the number.")
+    print("5. You can replay as much as you want.\n")
+
+
+# -------------------------
+# One round of guessing
+# -------------------------
+def start_round():
+    """
+    Runs one guessing session and returns the number of tries taken.
+    """
+    number_to_find = random.randint(1, 100)
+    tries = 0
+
+    print("\nI have chosen my number... now it's your turn!")
+
+    while True:
+        user_input = input("Enter your guess: ").strip()
+
+        if not user_input:
+            print("Please type a number before pressing Enter.")
+            continue
+
+        try:
+            guess = int(user_input)
+            tries += 1
+
+            if guess == number_to_find:
+                print(f"Correct! The hidden number was {number_to_find}.")
+                print(f"You solved it in {tries} tries.")
+                return tries
+            elif guess < number_to_find:
+                print("Too low, try again!")
+            else:
+                print("Too high, try again!")
+        except ValueError:
+            print("That doesn't look like a number. Try again.")
+
+
+# -------------------------
+# Menu options
+# -------------------------
+def show_menu():
+    """
+    Display menu and return player’s choice.
+    """
+    print("\nMain Menu:")
+    print("1. Play a Round")
+    print("2. Check High Score")
+    print("3. Quit Game")
+
+    return input("Pick an option (1-3): ").strip()
+
+
+# -------------------------
+# Main game controller
+# -------------------------
+def main():
+    instructions()
+    best_score = None
+    total_rounds = 0
+
+    while True:
+        choice = show_menu()
+
+        if choice == "1":
+            total_rounds += 1
+            result = start_round()
+
+            if best_score is None or result < best_score:
+                best_score = result
+                print("New personal record!")
+
+        elif choice == "2":
+            if best_score is None:
+                print("\nNo games played yet — start one first!")
+            else:
+                print(f"\nBest Score: {best_score} attempts")
+                print(f"Total Rounds Played: {total_rounds}")
+
+        elif choice == "3":
+            print("\nThanks for playing. Goodbye!")
+            break
+
+        else:
+            print("Invalid choice. Please enter 1, 2, or 3.")
+
+
+# -------------------------
+# Run the script
+# -------------------------
+if __name__ == "__main__":
+    main()
